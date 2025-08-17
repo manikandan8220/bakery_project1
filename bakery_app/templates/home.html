@@ -118,28 +118,22 @@
 
         <!-- Decorative Divider -->
         <div style="text-align: center; margin-top: 30px;">
-            <img src="{% static 'images/img4.png' %}" alt="divider" 
-                 style="max-width: 100%; height: auto;">
+            <img src="{% static 'images/img4.png' %}" alt="divider" style="max-width: 100%; height: auto;">
+            <h2 style="text-align: center; color: red; margin-bottom: 20px;">OUR CUSTOMERS LOVE</h2>
         </div>
     </div>
 </section>
 
-
-
 <!-- ===== Reviews Section ===== -->
 
 <section style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background-color: #fff4e5;">
-    <h2 style="text-align: center; color: red; margin-bottom: 20px;">OUR CUSTOMERS LOVE</h2>
     <img src="{% static 'images/img2.png' %}" 
          alt="Customer Review" 
          style="max-width: 100%; height: auto; display: block;">
+         <div class="py-4" style="text-align: center; font-family: 'League Spartan', sans-serif; font-size: 30px;">
+           <small> Direct visits chat item available <i class="bi bi-arrow-right" style="margin-left:8px;"></i></small>
+         </div>
 </section>
-
-
-<!-- ===== Chat Info ===== -->
-<div style="text-align: center; font-family: 'League Spartan', sans-serif;">
-    <small>Direct visits chat item available</small>
-</div>
 
 <script>
   const carouselElement = document.querySelector('#heroCarousel');

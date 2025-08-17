@@ -44,12 +44,8 @@
         margin-top: 20px;
         margin-bottom: 10px;
     }
-    .price-box {
-        font-size: 18px;
-        background: white;
-        border-radius: 10px;
-        padding: 15px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    .payment-box {
+        font-size: 16px;
     }
     .order-btn {
         background-color: #eaed46;
@@ -62,19 +58,11 @@
     .order-btn:hover {
         background-color: #e7eb1b;
     }
-    .payment-card {
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        max-width: 500px;
-        margin: auto;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
 </style>
 
-<div class="container py-4">
+<div class="container py-2">
     <!-- Product Section -->
-    <div class="section-title text-center py-4">Product details</div>
+    <div style="font-size: 35px;" class="section-title text-center py-4">Product details</div>
     <div class="row g-4 align-items-center">
         <div class="col-md-6">
             <img src="{% static 'images/cak2.png' %}" alt="Choco Delight Cake" class="product-img shadow-sm" style="width: 100%; height: 300px;">
@@ -82,7 +70,7 @@
         <div class="col-md-6">
             <h5 class="text-muted">Chari Bakery</h5>
            <h3 class="fw-bold text-uppercase text-warning">CHOCO DELIGHT CAKE</h3>
-            <p>This delectable treat is a heavenly combination of rich, velvety chocolate and a melt-in-your-mouth texture. Whether you’re a chocolate lover or looking to satisfy your sweet tooth, Choco Delight Cake is the perfect choice.</p>
+            <p>This delectable treat is a heavenly combination of rich, velvety chocolate and a melt-in-your-mouth texture.</p>
             <p class="fw-bold mb-1">₹ <span id="base-price">400</span> 
                 <span class="fw-normal" style="font-size:16px;">INCL. OF ALL TAXES</span>
             </p>
@@ -93,9 +81,9 @@
                 <div class="weight-btn active" data-price="400">500 G</div>
                 <div class="weight-btn" data-price="750">1 KG</div>
                 <div class="weight-btn" data-price="1400">2 KG</div>
-                <div class="weight-btn" data-price="1600">2 KG</div>
-                <div class="weight-btn" data-price="1800">2 KG</div>
-                <div class="weight-btn" data-price="2400">2 KG</div>
+                <div class="weight-btn" data-price="1600">2.5 KG</div>
+                <div class="weight-btn" data-price="1800">3 KG</div>
+                <div class="weight-btn" data-price="2400">4 KG</div>
             </div>
 
             <!-- Quantity -->
@@ -110,57 +98,155 @@
         </div>
     </div>
 
-    <!-- Address Section -->
-    <div class="section-title text-center py-4">ADD ADDRESS</div>
-    <div class="row g-4 align-items-center">
-        <div class="col-md-6">
-            <form id="payment-form" method="POST" action="{% url 'order' %}">
-                {% csrf_token %}
-                <input type="text" name="name" class="form-control mb-2" placeholder="Name*" required>
-                <input type="text" name="location" class="form-control mb-2" placeholder="Delivery Location*" required>
-                <input type="tel" name="mobile" class="form-control mb-2" placeholder="Mobile No*" required>
-                <textarea name="address" class="form-control mb-2" placeholder="Address*" rows="2" required></textarea>
-                
-                <!-- Payment -->
-                <div class="section-title text-center py-4">PAYMENT OPTIONS</div>
-                <div class="payment-card">
-                    <label><input type="radio" name="payment" value="upi" required> Pay UPI</label>
-                    <input type="text" name="upi_id" placeholder="Enter UPI ID" class="form-control mt-1">
+<!-- ORDER FORM SECTION -->
+<section class="order-section py-5">
+  <div class="container">
+    <div class="row g-4">
+      
+        <!-- Address Form -->
+        <div class="col-lg-6">
+        <h5 class="fw-bold mb-4" style="color:#d87c34;">ADD ADDRESS</h5>
 
-                    <label class="mt-2"><input type="radio" name="payment" value="wallet"> Pay Wallet</label>
-                    <input type="text" name="wallet_id" placeholder="Enter Wallet ID" class="form-control mt-1">
+        <form id="payment-form" method="POST" action="{% url 'order' %}">
+            {% csrf_token %}
 
-                    <label class="mt-2"><input type="radio" name="payment" value="card"> Pay Credit Card</label>
-                    <input type="text" name="card_id" placeholder="Enter Card ID" class="form-control mt-1">
-                </div>
+            <!-- Name -->
+            <div class="mb-3">
+            <label class="form-label small fw-bold">NAME*</label>
+            <input type="text" name="name" class="form-control" required>
+            </div>
 
-                <!-- Summary -->
-                <div class="mt-4 price-box">
-                    <div class="d-flex justify-content-between"><span>QUANTITY:</span><span id="summary-qty">1</span></div>
-                    <div class="d-flex justify-content-between"><span>TOTAL PRODUCT PRICE:</span><span>₹<span id="summary-price">400</span></span></div>
-                    <div class="d-flex justify-content-between"><span>DISCOUNT (15%):</span><span>-₹<span id="summary-discount">60</span></span></div>
-                    <div class="d-flex justify-content-between"><span>DELIVERY FEE:</span><span>₹<span id="summary-delivery">40</span></span></div>
-                    <div class="d-flex justify-content-between"><span>INCL. GST 5%:</span><span>₹<span id="summary-gst">17</span></span></div>
-                    <div class="d-flex justify-content-between fw-bold mt-2" style="border-top: 1px solid #ddd; padding-top: 5px;">
-                        <span>TOTAL PRICE AMOUNT:</span><span>₹<span id="summary-total">437</span></span>
-                    </div>
-                </div>
+            <!-- Delivery Location -->
+            <div class="mb-3">
+            <label class="form-label small fw-bold">DELIVERY LOCATION*</label>
+            <input type="text" name="location" class="form-control" required>
+            </div>
 
-                <div class="text-center mt-3">
-                    <button type="submit" class="order-btn btn btn-sm px-4 py-2">PAY & ORDER NOW</button>
-                </div>
-            </form>
+            <!-- Mobile Number -->
+            <div class="mb-3">
+            <label class="form-label small fw-bold">MOBILE NO*</label>
+            <input type="tel" name="mobile" class="form-control" pattern="[0-9]{10}" required>
+            </div>
+
+            <!-- Notes -->
+            <div class="mb-3">
+            <label class="form-label small fw-bold">ADD NOTES</label>
+            <input type="text" name="notes" class="form-control">
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+            <label class="form-label small fw-bold">ADDRESS*</label>
+            <textarea name="address" rows="3" class="form-control" required></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="button" id="add-address" class="btn w-100 fw-bold text-dark" style="background:#f5d142; border-radius:8px;">
+            ADD ADDRESS
+            </button>
+        </form>
         </div>
 
-        <div class="col-md-6">
-            <img src="{% static 'images/pay1.png' %}" alt="Address Image" class="product-img shadow-sm" style="height: 400px; object-fit: cover;">
-        </div>
+      <!-- Address Image -->
+      <div class="col-lg-6 d-flex justify-content-center">
+        <img src="{% static 'images/pay1.png' %}" alt="Order Cake" 
+             class="img-fluid rounded shadow" style="max-height:480px; object-fit:cover;">
+      </div>
     </div>
+
+  <!-- Payment Options -->
+<div class="row mt-5">
+  <div class="col-lg-12">
+    <h5 class="fw-bold text-center mb-4" style="color:#d87c34;">PAYMENT OPTIONS</h5>
+    <div class="payment-box p-4 rounded shadow-sm bg-white">
+
+      <!-- UPI -->
+      <div class="d-flex align-items-center mb-3">
+        <img src="{% static 'images/upi.png' %}" alt="upi" width="40" class="me-3">
+        <div class="flex-grow-1">
+          <label class="fw-bold">Pay UPI</label>
+          <input type="text" name="upi_id" placeholder="Enter UPI ID" class="form-control mt-1">
+        </div>
+        <input type="radio" name="payment" value="upi" class="ms-3 payment-radio">
+      </div>
+
+      <!-- Wallet -->
+      <div class="d-flex align-items-center mb-3">
+        <img src="{% static 'images/wallet.png' %}" alt="wallet" width="40" class="me-3">
+        <div class="flex-grow-1">
+          <label class="fw-bold">Pay Wallet</label>
+          <input type="text" name="wallet_id" placeholder="Enter Wallet ID" class="form-control mt-1">
+        </div>
+        <input type="radio" name="payment" value="wallet" class="ms-3 payment-radio">
+      </div>
+
+      <!-- Card -->
+      <div class="d-flex align-items-center">
+        <img src="{% static 'images/credit.png' %}" alt="card" width="40" class="me-3">
+        <div class="flex-grow-1">
+          <label class="fw-bold">Pay Credit Card</label>
+          <input type="text" name="card_id" placeholder="Enter Card ID" class="form-control mt-1">
+        </div>
+        <input type="radio" name="payment" value="card" class="ms-3 payment-radio">
+      </div>
+    </div>
+
+    <!-- Message Area -->
+    <div id="payment-message" class="mt-3 fw-bold text-center"></div>
+
+    <!-- Confirm Payment Button -->
+    <div class="text-center mt-4">
+      <button type="button" id="confirm-payment" 
+              class="btn fw-bold px-5 py-2 text-dark"
+              style="background:#f5d142; border-radius:8px;">
+        CONFIRM PAYMENT
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- Summary -->
+    <div class="row mt-5">
+      <div class="col-lg-12">
+        <div class="summary-box p-4 rounded shadow-sm bg-white">
+          <div class="d-flex justify-content-between mb-2">
+            <span>QUANTITY</span><span id="summary-qty">1</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>TOTAL PRODUCT PRICE</span><span>+₹<span id="summary-price">400</span></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>DISCOUNT AMOUNT 15%</span><span>-₹<span id="summary-discount">60</span></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>DELIVERY FEE</span><span>+₹<span id="summary-delivery">40</span></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>INCL. GST 5%</span><span>+₹<span id="summary-gst">19</span></span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between fw-bold">
+            <span>TOTAL PRICE AMOUNT</span><span>₹ <span id="summary-total">399</span></span>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <button type="button" id="pay-order" 
+                  class="btn fw-bold px-5 py-2 text-dark"
+                  style="background:#f5d142; border-radius:8px;">
+            PAY & ORDER NOW
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </div>
 
 <script>
     let qty = 1;
     let price = 400;
+    let addressAdded = false;
+    let paymentConfirmed = false;
 
     function updateSummary() {
         const totalProductPrice = price * qty;
@@ -201,7 +287,58 @@
     });
 
     updateSummary();
+
+    // Address validation
+    document.getElementById("add-address").addEventListener("click", function() {
+        const form = document.getElementById("payment-form");
+        const name = form.name.value.trim();
+        const location = form.location.value.trim();
+        const mobile = form.mobile.value.trim();
+        const address = form.address.value.trim();
+
+        if (!name || !location || !mobile || !address) {
+            alert("❌ Please fill all required address fields!");
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(mobile)) {
+            alert("❌ Enter a valid 10-digit mobile number!");
+            return;
+        }
+
+        addressAdded = true;
+        alert("✅ Address saved successfully!");
+    });
+
+    // Payment validation
+    document.getElementById("confirm-payment").addEventListener("click", function() {
+        const selected = document.querySelector('input[name="payment"]:checked');
+        const messageBox = document.getElementById("payment-message");
+
+        if (!selected) {
+            messageBox.innerHTML = "⚠️ Please select a payment option!";
+            messageBox.style.color = "red";
+            paymentConfirmed = false;
+        } else {
+            messageBox.innerHTML = "✅ Payment option '" + selected.value.toUpperCase() + "' selected successfully!";
+            messageBox.style.color = "green";
+            paymentConfirmed = true;
+        }
+    });
+
+    // Final order validation
+    document.getElementById("pay-order").addEventListener("click", function() {
+        if (!addressAdded) {
+            alert("❌ Please add your address before ordering!");
+            return;
+        }
+        if (!paymentConfirmed) {
+            alert("❌ Please confirm your payment method before ordering!");
+            return;
+        }
+
+        // If both are done → go to next page
+        document.getElementById("payment-form").submit();
+    });
 </script>
 {% endblock %}
-
-

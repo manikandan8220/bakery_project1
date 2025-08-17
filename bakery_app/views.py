@@ -261,5 +261,63 @@ def wishlist(request):
 def payment(request):
     return render(request, 'payment.html')
 
+from django.shortcuts import render, redirect
+from .models import Address
+
+def order(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        location = request.POST.get("location")
+        mobile = request.POST.get("mobile")
+        notes = request.POST.get("notes")
+        address = request.POST.get("address")
+
+        # Save in DB
+        Address.objects.create(
+            name=name,
+            location=location,
+            mobile=mobile,
+            notes=notes,
+            address=address
+        )
+
+        return redirect("order") 
+
+    return render(request, "order.html")
+
+
+
+
+
+
+
+
+
+
+
 def order(request):
     return render(request, 'order.html')
+
+import random
+from datetime import datetime, timedelta
+from django.shortcuts import render
+
+def order(request):
+    now = datetime.now()
+    placed_time = now.strftime("%d-%m-%Y %I:%M %p")
+    billing_time = (now + timedelta(minutes=random.randint(10, 30))).strftime("%d-%m-%Y %I:%M %p")
+    loading_time = (now + timedelta(minutes=random.randint(31, 60))).strftime("%d-%m-%Y %I:%M %p")
+    delivery_time = (now + timedelta(minutes=random.randint(61, 120))).strftime("%d-%m-%Y %I:%M %p")
+
+    context = {
+        "product_id": random.randint(1000, 9999),
+        "order_date": now.strftime("%d-%m-%Y"),
+        "delivery_date": (now + timedelta(days=1)).strftime("%d-%m-%Y"),
+        "tracking_id": f"TRK{random.randint(10000,99999)}",
+        "status": 4, 
+        "placed_time": placed_time,
+        "billing_time": billing_time,
+        "loading_time": loading_time,
+        "delivery_time": delivery_time,
+    }
+    return render(request, "order.html", context)

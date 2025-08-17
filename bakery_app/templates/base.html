@@ -5,70 +5,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Cherii - Bakery{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
 <body>
 
 <!-- ====== Navbar ====== -->
 
-<nav style="background-color: #d2956b; font-family: 'League Spartan', sans-serif;">
+<nav style="background-color: #b78563; font-family: 'League Spartan', sans-serif;">
   <div class="container-fluid">
+   <!-- Navbar Container -->
+<div class="d-flex align-items-center justify-content-between py-2 flex-wrap">
+  <!-- Logo -->
+<div class="text-center text-lg-start">
+<div style="position: relative; display: inline-block;">
+  <h1 style="font-family:'Pacifico', cursive; color:#ffeb7a; font-size:42px; margin:0; line-height:1; position: relative;">
+    Cher<span style="position: relative; display: inline-block;">
+      1
+      <span style="position: absolute; top: -5px; left: 2px; font-size:20px;">🍒</span>
+    </span>1
+  </h1>
+</div>
+  <h6 style="font-family:'Great Vibes', cursive; color:#ffe792; font-size:22px; margin-top:4px; line-height:1.2;">
+    Bakery & Cakes
+  </h6>
+</div>
 
-    <!-- First Row: Logo + Hamburger + Menu/Icons -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between py-2">
-      <!-- Logo -->
-      <a class="d-flex align-items-center text-decoration-none mb-2 mb-lg-0" href="{% url 'home' %}">
-        <div style="line-height: 1;">
-          <div style="color: #ffeb7a; font-weight: 700; font-size: 59px; font-family: 'Brush Script MT', cursive;">
-            Cherii
-          </div>
-          <div style="color: #ffeb7a; font-weight: 400; font-size: 18px; font-family: 'Great Vibes', cursive;">
-            Bakery & Cakes
-          </div>
-        </div>
-      </a>
+  <!-- Hamburger (Mobile/Tablet only) -->
+  <button class="navbar-toggler border-0 d-lg-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarRows"
+          aria-controls="navbarRows" aria-expanded="false" aria-label="Toggle navigation">
+    <i class="fas fa-bars fs-3 text-black"></i>
+  </button>
+  <!-- Menu + Icons -->
+  <div class="collapse navbar-collapse d-lg-flex justify-content-between align-items-center w-100 mt-3 mt-lg-0" id="navbarRows">
+    <!-- Menu -->
+    <ul class="nav fw-bold mx-auto gap-4 flex-column flex-lg-row align-items-center"
+        style="font-size:20px; letter-spacing:0.03em;">
+      <li class="nav-item"><a class="nav-link text-black {% if request.resolver_match.url_name == 'home' %}active-link{% endif %}" href="{% url 'home' %}">HOME</a></li>
+      <li class="nav-item"><a class="nav-link text-black {% if request.resolver_match.url_name == 'about' %}active-link{% endif %}" href="{% url 'about' %}">ABOUT US</a></li>
+      <li class="nav-item"><a class="nav-link text-black {% if request.resolver_match.url_name == 'products' %}active-link{% endif %}" href="{% url 'products' %}">OUR PRODUCTS</a></li>
+      <li class="nav-item"><a class="nav-link text-black {% if request.resolver_match.url_name == 'blog' %}active-link{% endif %}" href="{% url 'blog' %}">BLOG</a></li>
+      <li class="nav-item"><a class="nav-link text-black {% if request.resolver_match.url_name == 'contact' %}active-link{% endif %}" href="{% url 'contact' %}">CONTACT US</a></li>
+    </ul>
 
-      <!-- Hamburger Button for Mobile/Tablet -->
-      <button class="navbar-toggler border-0 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarRows"
-              aria-controls="navbarRows" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="fas fa-bars fs-3 text-black"></i>
-      </button>
-
-      <!-- Menu + Icons (collapse on mobile/tablet) -->
-      <div class="collapse navbar-collapse d-lg-flex justify-content-between w-100" id="navbarRows">
-        <ul class="nav fw-bold gap-5 mx-auto flex-column flex-lg-row align-items-center" style="font-size: 22px; letter-spacing: 0.02em;">
-          <li class="nav-item">
-            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active-link{% endif %} text-black p-0" href="{% url 'home' %}">HOME</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active-link{% endif %} text-black p-0" href="{% url 'about' %}">ABOUT US</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link {% if request.resolver_match.url_name == 'products' %}active-link{% endif %} text-black p-0" href="{% url 'products' %}">OUR PRODUCTS</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link {% if request.resolver_match.url_name == 'blog' %}active-link{% endif %} text-black p-0" href="{% url 'blog' %}">BLOG</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active-link{% endif %} text-black p-0" href="{% url 'contact' %}">CONTACT US</a>
-          </li>
-        </ul>
-
-        <!-- Icons -->
-        <div class="d-flex align-items-center gap-4 mt-2 mt-lg-0">
-          <a href="{% url 'wishlist' %}" class="text-black fs-5"><i class="fas fa-heart"></i></a>
-          <a href="#" class="text-black fs-5"><i class="fas fa-bell"></i></a>
-          <a href="{% url 'payment' %}" class="text-black fs-5"><i class="fas fa-shopping-bag"></i></a>
-        </div>
-      </div>
+    <!-- Icons -->
+    <div class="d-flex align-items-center gap-3 ms-lg-4">
+      <a href="{% url 'wishlist' %}" class="text-black fs-5"><i class="fas fa-heart"></i></a>
+      <a href="#" class="text-black fs-5"><i class="fas fa-bell"></i></a>
+      <a href="{% url 'payment' %}" class="text-black fs-5"><i class="fas fa-shopping-bag"></i></a>
     </div>
+  </div>
+</div>
 
-    <!-- Second Row: Search + Login -->
+<!-- Second Row: Search + Login -->
+
     <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 py-2">
       <form id="searchForm" class="w-100 w-md-75" style="max-width: 500px;">
         <div class="position-relative">
@@ -78,13 +73,11 @@
                  style="height: 40px; font-size: 14px; letter-spacing: 0.05em;">
         </div>
       </form>
-
       <a href="{% url 'login' %}" class="btn fw-bold"
          style="background-color: #f9d978; color: black; width: 110px; height: 40px; border-radius: 25px;">
          LOGIN
       </a>
     </div>
-
   </div>
 </nav>
 
@@ -108,62 +101,75 @@
 </main>
 
 <!-- ====== Footer ====== -->
-<footer class="text-dark pt-4" style=" background-color: #f9d978;">
-    <div class="container">
-        <div class="row">
-            <!-- Logo -->
-            <div class="col-md-3 mb-3">
-              <div style="line-height: 1;">
-                 <div style="color: #ce8808; font-weight: 700; font-size: 59px; font-family: 'Brush Script MT', cursive;">
-                  Cherii
-                  </div>
-                  <div style="color: #ce6604; font-weight: 400; font-size: 18px; font-family: 'Great Vibes', cursive;">
-                  Bakery & cakes
-                </div>
-              </div>  
-            </div>
 
-            <!-- Quick Links -->
-            <div class="col-md-3 mb-3">
-                <h5 class="fw-bold">Quick Links</h5>
-                <ul class="list-unstyled">
-                    <li>Track Your Order</li>
-                    <li>Privacy Policy</li>
-                    <li>Refund & Cancellation Policy</li>
-                    <li>Terms & Conditions</li>
-                    <li>Contact</li>
-                </ul>
-            </div>
+<footer class="pt-5 pb-4" style="background-color: #fde191;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Logo -->
+      <div class="col-lg-3 col-md-6 text-center text-md-start">
+        <h2 style="font-family:'Pacifico', cursive; color:#d35400; font-size:48px; margin:0; line-height:1;">
+          Cher<span style="position:relative; display:inline-block;">
+            1
+            <span style="position:absolute; top:-15px; left:2px; font-size:18px;">🍒</span>
+          </span>1
+        </h2>
+        <p style="font-family:'Great Vibes', cursive; color:#c45d08; font-size:22px; margin:0; line-height:1.2;">
+          Bakery & cakes
+        </p>
+      </div>
 
-            <!-- Shop -->
-            <div class="col-md-3 mb-3">
-                <h5 class="fw-bold">Shop</h5>
-                <ul class="list-unstyled">
-                    <li>Cookies</li>
-                    <li>Muesli</li>
-                    <li>Granola Bars</li>
-                    <li>Seed Mixes</li>
-                    <li>Gift Boxes</li>
-                    <li>Super Savers</li>
-                </ul>
-            </div>
+      <!-- Quick Links -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold mb-3" style="font-family: 'Poppins', sans-serif;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height:2; font-size:20px; font-weight:500; font-family: 'Poppins', sans-serif;">
+          <li><a href="#" class="text-dark text-decoration-none">Track Your Order</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Privacy Policy</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Refund & Cancellation Policy</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Terms & Conditions</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
 
-            <!-- Contact -->
-            <div class="col-md-3 mb-3">
-                <h5 class="fw-bold">Contact</h5>
-                <p>No.45, anna salai, T. nagar, chennai - 600 017</p>
-                <p>Email: info@cherii.com</p>
-                <p>Phone: +123 456 7890</p>
-                <div>
-                    <a href="#" class="text-dark me-2"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="text-dark me-2"><i class="fab fa-facebook"></i></a>
-                    <a href="#" class="text-dark"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
+      <!-- Shop -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold mb-3" style="font-family: 'Poppins', sans-serif;">Shop</h5>
+        <ul class="list-unstyled" style="line-height:2; font-size:20px; font-weight:500; font-family: 'Poppins', sans-serif;">
+          <li><a href="#" class="text-dark text-decoration-none">Cookies</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Muesli</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Granola Bars</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Seed Mixes</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Gift Boxes</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Super Savers</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold mb-3" style="font-family: 'Poppins', sans-serif;">Contact</h5>
+        <p style="margin:0 0 6px; font-size:25px; font-family:'Poppins', sans-serif;">
+          <i class="fas fa-map-marker-alt me-2"></i> No.45, anna salai, T. nagar, chennai - 600 017
+        </p>
+        <p style="margin:0 0 6px; font-size:15px; font-family:'Poppins', sans-serif;">
+          <i class="fas fa-envelope me-2"></i> info@cherii.com
+        </p>
+        <p style="margin:0 0 10px; font-size:15px; font-family:'Poppins', sans-serif;">
+          <i class="fas fa-phone me-2"></i> +123 456 7890
+        </p>
+
+        <!-- Social Media -->
+        <h6 class="fw-bold" style="font-family:'Poppins', sans-serif;">Follow us</h6>
+        <div class="d-flex gap-3 fs-4 mt-2">
+          <a href="#" class="text-dark"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-dark"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-dark"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-dark"><i class="fab fa-youtube"></i></a>
         </div>
+      </div>
+
     </div>
+  </div>
 </footer>
+
 <script>
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');

@@ -7,50 +7,71 @@
 <div style="width:100%; background-color:#fff4e5;">
   <div class="container py-5" style="font-family:'League Spartan',sans-serif; font-size:20px; color:#3c3c3c;">
 
-    <!-- ABOUT US -->
-    <h5 class="text-uppercase text-center fw-bold mb-3" style="color:#d87c34; font-size:1.25rem;">About Us</h5>
+<!-- ABOUT US -->
+<section class="py-2">
+  <div class="container">
+    <!-- Heading -->
+    <h5 class="text-uppercase text-center fw-bold mb-4" 
+        style="color:#d87c34; font-size:35px; font-family:'League Spartan', sans-serif;">
+      About Us
+    </h5>
 
-    <div class="row align-items-center mb-5 g-4">
-      <div class="col-md-7 order-2 order-md-1">
-        <p style="margin:0;">
-          <span style="font-weight:700;">Baking From the Heart Since 2012</span><br><br>
-          At Cherii Bakery, every loaf, pastry, and cake tells a story. What started as a small kitchen passion has blossomed into a community favorite. We believe in using stone-honed recipes, fresh local ingredients, and a generous sprinkle of love in every bite!<br><br>
-          Our mission is to bring joy through handcrafted baked goods made with care and dedication. Whether it’s your morning bread or a special occasion cake, we treat each creation as if it’s for family.<br><br>
-          We’re proud to serve our neighborhood, support local farmers, and bake a little happiness into every day.
+    <div class="row align-items-center g-4 mb-5">
+      <!-- Text -->
+      <div class="col-12 col-md-7 order-2 order-md-1">
+        <p style="margin:0; font-family:'League Spartan', sans-serif; font-size:25px; line-height:1; color:#111; text-align:center; font-weight:500;">
+          Baking From the Heart Since 2012 <br>
+          At Cherii Bakery, every loaf, pastry, and cake tells a story. What <br> started as a small kitchen 
+          passion has blossomed into a community <br> favorite. We believe in using time-honored recipes, 
+          fresh local <br> ingredients, and a generous sprinkle of love in every bite.<br><br>
+
+          Our mission is to bring joy through handcrafted baked goods made <br> daily with care and dedication. 
+          Whether it’s your morning bread or a <br> special occasion cake, we treat each creation as if it’s for family.<br><br>
+
+          We’re proud to serve our neighborhood, support local farmers, and <br> bake a little happiness into every day.
         </p>
       </div>
-      <div class="col-md-5 order-1 order-md-2 d-flex justify-content-center">
-        <img src="{% static 'images/pic1.png' %}"
+
+      <!-- Image -->
+      <div class="col-12 col-md-5 order-1 order-md-2 d-flex justify-content-center">
+        <img src="{% static 'images/pic1.png' %}" 
              alt="Baking at Cherii Bakery"
-             class="img-fluid rounded"
-             loading="lazy"
-             style="object-fit:cover; width:100%; max-width:420px; height:auto;">
+             class="img-fluid"
+             style="border-radius:12px; object-fit:cover; max-width:300px; height:auto;">
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- OUR STORY -->
-    <div class="row align-items-center mb-5 g-4">
-      <div class="col-md-5 d-flex justify-content-center">
+<!-- OUR STORY -->
+ 
+  <div class="row align-items-center mb-5 g-4">
+      <!-- Left: Image -->
+      <div class="col-12 col-md-5 d-flex justify-content-center">
         <img src="{% static 'images/pic2.png' %}"
-             alt="Our secret ingredient is love"
-             class="img-fluid rounded"
-             loading="lazy"
-             style="object-fit:cover; width:100%; max-width:420px; height:auto;">
+            alt="Our secret ingredient is love"
+            class="img-fluid rounded"
+            loading="lazy"
+            style="object-fit:cover; width:100%; max-width:420px; height:auto;">
       </div>
-      <div class="col-md-7">
-        <h5 class="text-uppercase fw-bold mb-3" style="color:#d87c34; font-size:1.25rem;">Our Story</h5>
-        <p style="margin:0;">
-          Cherii Bakery began as a home kitchen dream and quickly became a beloved neighborhood treasure.
-          Founded on the values of quality, community, and homemade charm, we bake everything fresh each
-          day using family recipes and locally sourced ingredients.
+      <!-- Right: Text -->
+      <div class="col-12 col-md-7 text-center text-md-start">
+        <h5 class="text-uppercase fw-bold mb-3" 
+            style="color:#d87c34; font-size:2rem;">
+          Our Story
+        </h5>
+        <p class="mb-0" style="font-size:25px; line-height:1.6;">
+          Cherii Bakery began as a home kitchen dream and <br>
+          quickly became a beloved neighborhood treasure. <br>
+          Founded on the values of quality, community, and <br> homemade charm, 
+          we bake everything fresh each day <br> using family recipes and locally sourced ingredients.
         </p>
       </div>
     </div>
 
-    <!-- WHAT WE BELIEVE IN -->
-    <h5 class="text-center text-uppercase fw-bold mb-4" style="color:#d87c34; font-size:1.25rem;">What We Believe In</h5>
-
-    <!-- Cards row: responsive, equal height, neat spacing -->
+ <!-- WHAT WE BELIEVE IN -->
+   
+ <h5 class="text-center text-uppercase fw-bold mb-4" style="color:#d87c34; font-size:35px;">What We Believe In</h5>
     <section style="padding: 10px 0;">
       <div class="container" style="max-width: 100%; margin: auto;">
         <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3 justify-content-center">
@@ -140,26 +161,29 @@
       </div>
     </section>
 
-    <!-- MEET THE BAKERY -->
+ <!-- MEET THE BAKERY -->
+
     <div class="my-5 text-center rounded"
-         style="background-color:#d87c34; color:#fff; padding:2rem 1.5rem; font-weight:600; font-size:20px;">
-      <p style="margin:0;">
+         style="background-color:#ead2a2; color:#fff; padding:2rem 1.5rem; font-weight:600; font-size:25px;">
+          <h5 class="text-uppercase fw-bold mb-3" style="color:#d87c34 ; font-size:30px" >MEET THE BAKERY</h5>
+      <p style="margin:0;color:black">
         Our team is made up of passionate bakers who bring skill, creativity, and care to every product.
         From our Head Baker to our pastry chefs, everyone shares a commitment to quality and customer happiness.
       </p>
     </div>
 
     <!-- COME VISIT US -->
+
     <div class="row align-items-center mb-5 g-4">
-      <div class="col-md-6">
-        <h5 class="text-uppercase fw-bold mb-3" style="color:#d87c34; font-size:1.25rem;">Come Visit Us</h5>
-        <p style="margin-bottom:1rem;">
-          We’re serving smiles across Tamil Nadu with many franchise locations!<br><br>
-          Drop by your nearest branch and enjoy our fresh, handcrafted treats.
+           <h5 class="text-uppercase fw-bold mb-3 text-center" style="color:#d87c34; font-size:30px;">Come Visit Us</h5>
+      <div class="col-md-6 ">
+        <p class="text-center" style="margin-bottom:1rem; font-size: 25px;">
+          We’re serving smiles across Tamil Nadu with many <br> franchise locations!<br><br>
+          Drop by your nearest branch and enjoy our fresh, <br> handcrafted treats.
         </p>
 
         <div aria-label="Head office address" style="line-height:1.7;">
-          <h6 style="color:#d87c34; font-size:1.1rem; font-weight:700; margin:0 0 6px;">Head office:</h6>
+          <h6 style="color:#d87c34; font-size:30px; font-weight:700; margin:0 0 6px;">Head office:</h6>
           Cherii Bakery,<br>
           No.45, Anna Salai, T. Nagar,<br>
           Chennai - 600 017,<br>
